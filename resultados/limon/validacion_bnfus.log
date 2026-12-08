@@ -1,0 +1,383 @@
+Imágenes a enviar: 312
+clase
+good_quality    169
+bad_quality     143
+
+Abriendo COM9 ...
+Estableciendo comunicación con la placa...
+    Placa detectada: versión v4, entrada 96x96, 2 clases
+
+  [1/312] OK  bad_quality_825.jpg                bad_quality   0.996  221 ms
+  [2/312] OK  good_quality_851.jpg               good_quality  0.945  221 ms
+  [3/312] OK  bad_quality_239.jpg                bad_quality   0.992  221 ms
+  [4/312] OK  bad_quality_763.jpg                bad_quality   0.992  221 ms
+  [5/312] OK  bad_quality_215.jpg                bad_quality   0.996  221 ms
+  [6/312] OK  good_quality_628.jpg               good_quality  0.746  221 ms
+  [7/312] OK  good_quality_1113.jpg              good_quality  0.992  221 ms
+  [8/312] OK  bad_quality_65.jpg                 bad_quality   0.996  221 ms
+  [9/312] OK  bad_quality_772.jpg                bad_quality   0.723  221 ms
+  [10/312] OK  bad_quality_439.jpg                bad_quality   0.996  221 ms
+  [11/312] OK  good_quality_456.jpg               good_quality  0.824  221 ms
+  [12/312] OK  good_quality_0.jpg                 good_quality  0.809  221 ms
+  [13/312] OK  good_quality_371.jpg               good_quality  0.980  221 ms
+  [14/312] OK  good_quality_1070.jpg              good_quality  0.973  221 ms
+  [15/312] OK  good_quality_906.jpg               good_quality  0.645  221 ms
+  [16/312] OK  bad_quality_829.jpg                bad_quality   0.996  221 ms
+  [17/312] OK  good_quality_237.jpg               good_quality  0.961  221 ms
+  [18/312] OK  bad_quality_758.jpg                bad_quality   0.996  221 ms
+  [19/312] OK  bad_quality_188.jpg                bad_quality   0.996  221 ms
+  [20/312] ERR good_quality_18.jpg                bad_quality   0.871  221 ms
+  [21/312] OK  bad_quality_93.jpg                 bad_quality   0.996  221 ms
+  [22/312] OK  good_quality_118.jpg               good_quality  0.984  221 ms
+  [23/312] OK  bad_quality_717.jpg                bad_quality   0.965  221 ms
+  [24/312] OK  good_quality_228.jpg               good_quality  0.855  221 ms
+  [25/312] OK  good_quality_502.jpg               good_quality  0.996  221 ms
+  [26/312] OK  good_quality_1075.jpg              good_quality  0.980  221 ms
+  [27/312] OK  good_quality_1053.jpg              good_quality  0.965  221 ms
+  [28/312] OK  bad_quality_759.jpg                bad_quality   0.996  221 ms
+  [29/312] OK  good_quality_16.jpg                good_quality  0.980  221 ms
+  [30/312] OK  good_quality_127.jpg               good_quality  0.977  221 ms
+  [31/312] OK  bad_quality_556.jpg                bad_quality   0.996  221 ms
+  [32/312] OK  good_quality_126.jpg               good_quality  0.977  221 ms
+  [33/312] OK  bad_quality_894.jpg                bad_quality   0.996  221 ms
+  [34/312] OK  good_quality_646.jpg               good_quality  0.914  221 ms
+  [35/312] OK  good_quality_464.jpg               good_quality  0.531  221 ms
+  [36/312] OK  good_quality_55.jpg                good_quality  0.906  221 ms
+  [37/312] OK  good_quality_70.jpg                good_quality  0.988  221 ms
+  [38/312] OK  good_quality_672.jpg               good_quality  0.906  221 ms
+  [39/312] OK  good_quality_1008.jpg              good_quality  0.789  221 ms
+  [40/312] OK  bad_quality_110.jpg                bad_quality   0.996  221 ms
+  [41/312] OK  good_quality_332.jpg               good_quality  0.996  221 ms
+  [42/312] OK  good_quality_86.jpg                good_quality  0.980  221 ms
+  [43/312] OK  good_quality_883.jpg               good_quality  0.980  221 ms
+  [44/312] OK  bad_quality_937.jpg                bad_quality   0.996  221 ms
+  [45/312] OK  bad_quality_820.jpg                bad_quality   0.996  221 ms
+  [46/312] ERR good_quality_94.jpg                bad_quality   0.883  221 ms
+  [47/312] OK  bad_quality_646.jpg                bad_quality   0.996  221 ms
+  [48/312] OK  bad_quality_752.jpg                bad_quality   0.996  221 ms
+  [49/312] OK  good_quality_1064.jpg              good_quality  0.969  221 ms
+  [50/312] OK  bad_quality_68.jpg                 bad_quality   0.996  221 ms
+  [51/312] OK  good_quality_373.jpg               good_quality  0.969  221 ms
+  [52/312] ERR good_quality_413.jpg               bad_quality   0.766  221 ms
+  [53/312] OK  good_quality_1111.jpg              good_quality  0.996  221 ms
+  [54/312] OK  good_quality_412.jpg               good_quality  0.590  221 ms
+  [55/312] OK  bad_quality_44.jpg                 bad_quality   0.969  221 ms
+  [56/312] ERR good_quality_490.jpg               bad_quality   0.809  221 ms
+  [57/312] OK  good_quality_764.jpg               good_quality  0.906  221 ms
+  [58/312] ERR good_quality_710.jpg               bad_quality   0.500  221 ms
+  [59/312] OK  good_quality_277.jpg               good_quality  0.824  221 ms
+  [60/312] OK  bad_quality_730.jpg                bad_quality   0.992  221 ms
+  [61/312] OK  bad_quality_639.jpg                bad_quality   0.996  221 ms
+  [62/312] OK  good_quality_114.jpg               good_quality  0.914  221 ms
+  [63/312] OK  good_quality_669.jpg               good_quality  0.672  221 ms
+  [64/312] OK  good_quality_185.jpg               good_quality  0.953  221 ms
+  [65/312] OK  bad_quality_283.jpg                bad_quality   0.996  221 ms
+  [66/312] OK  bad_quality_523.jpg                bad_quality   0.996  221 ms
+  [67/312] OK  bad_quality_615.jpg                bad_quality   0.996  221 ms
+  [68/312] OK  good_quality_561.jpg               good_quality  0.824  221 ms
+  [69/312] OK  good_quality_378.jpg               good_quality  0.992  221 ms
+  [70/312] OK  bad_quality_732.jpg                bad_quality   0.988  221 ms
+  [71/312] OK  good_quality_638.jpg               good_quality  0.645  221 ms
+  [72/312] OK  good_quality_438.jpg               good_quality  0.945  221 ms
+  [73/312] OK  bad_quality_674.jpg                bad_quality   0.996  221 ms
+  [74/312] OK  bad_quality_550.jpg                bad_quality   0.996  221 ms
+  [75/312] OK  bad_quality_930.jpg                bad_quality   0.996  221 ms
+  [76/312] OK  good_quality_526.jpg               good_quality  0.980  221 ms
+  [77/312] OK  bad_quality_778.jpg                bad_quality   0.996  221 ms
+  [78/312] OK  bad_quality_793.jpg                bad_quality   0.996  221 ms
+  [79/312] OK  bad_quality_190.jpg                bad_quality   0.996  221 ms
+  [80/312] OK  good_quality_309.jpg               good_quality  0.996  221 ms
+  [81/312] OK  bad_quality_339.jpg                bad_quality   0.996  221 ms
+  [82/312] OK  bad_quality_214.jpg                bad_quality   0.996  221 ms
+  [83/312] OK  bad_quality_450.jpg                bad_quality   0.996  221 ms
+  [84/312] OK  good_quality_1013.jpg              good_quality  0.855  221 ms
+  [85/312] OK  bad_quality_540.jpg                bad_quality   0.996  221 ms
+  [86/312] OK  bad_quality_403.jpg                bad_quality   0.996  221 ms
+  [87/312] OK  good_quality_637.jpg               good_quality  0.957  221 ms
+  [88/312] OK  bad_quality_512.jpg                bad_quality   0.996  221 ms
+  [89/312] OK  good_quality_738.jpg               good_quality  0.945  221 ms
+  [90/312] OK  good_quality_899.jpg               good_quality  0.938  221 ms
+  [91/312] OK  good_quality_828.jpg               good_quality  0.996  221 ms
+  [92/312] OK  bad_quality_80.jpg                 bad_quality   0.996  221 ms
+  [93/312] OK  bad_quality_270.jpg                bad_quality   0.988  221 ms
+  [94/312] OK  good_quality_1040.jpg              good_quality  0.992  221 ms
+  [95/312] OK  good_quality_647.jpg               good_quality  0.617  221 ms
+  [96/312] ERR good_quality_589.jpg               bad_quality   0.695  221 ms
+  [97/312] OK  good_quality_1002.jpg              good_quality  0.871  221 ms
+  [98/312] OK  bad_quality_832.jpg                bad_quality   0.996  221 ms
+  [99/312] OK  good_quality_280.jpg               good_quality  0.965  221 ms
+  [100/312] OK  bad_quality_409.jpg                bad_quality   0.996  221 ms
+  [101/312] OK  bad_quality_324.jpg                bad_quality   0.996  221 ms
+  [102/312] ERR good_quality_501.jpg               bad_quality   0.840  221 ms
+  [103/312] OK  bad_quality_315.jpg                bad_quality   0.996  221 ms
+  [104/312] OK  bad_quality_428.jpg                bad_quality   0.840  221 ms
+  [105/312] ERR good_quality_816.jpg               bad_quality   0.695  221 ms
+  [106/312] OK  bad_quality_660.jpg                bad_quality   0.996  221 ms
+  [107/312] OK  good_quality_105.jpg               good_quality  0.824  221 ms
+  [108/312] OK  good_quality_450.jpg               good_quality  0.973  221 ms
+  [109/312] OK  bad_quality_786.jpg                bad_quality   0.992  221 ms
+  [110/312] OK  good_quality_244.jpg               good_quality  0.840  221 ms
+  [111/312] OK  bad_quality_9.jpg                  bad_quality   0.996  221 ms
+  [112/312] OK  bad_quality_570.jpg                bad_quality   0.996  221 ms
+  [113/312] OK  bad_quality_948.jpg                bad_quality   0.980  221 ms
+  [114/312] OK  bad_quality_446.jpg                bad_quality   0.996  221 ms
+  [115/312] OK  good_quality_31.jpg                good_quality  0.789  221 ms
+  [116/312] OK  bad_quality_771.jpg                bad_quality   0.996  221 ms
+  [117/312] OK  bad_quality_1.jpg                  bad_quality   0.996  221 ms
+  [118/312] OK  good_quality_407.jpg               good_quality  0.988  221 ms
+  [119/312] OK  bad_quality_692.jpg                bad_quality   0.996  221 ms
+  [120/312] OK  bad_quality_175.jpg                bad_quality   0.996  221 ms
+  [121/312] OK  good_quality_179.jpg               good_quality  0.992  221 ms
+  [122/312] OK  bad_quality_755.jpg                bad_quality   0.996  221 ms
+  [123/312] OK  good_quality_267.jpg               good_quality  0.996  221 ms
+  [124/312] OK  bad_quality_513.jpg                bad_quality   0.996  221 ms
+  [125/312] OK  bad_quality_873.jpg                bad_quality   0.996  221 ms
+  [126/312] OK  bad_quality_603.jpg                bad_quality   0.996  221 ms
+  [127/312] OK  bad_quality_545.jpg                bad_quality   0.996  221 ms
+  [128/312] OK  bad_quality_597.jpg                bad_quality   0.996  221 ms
+  [129/312] OK  good_quality_298.jpg               good_quality  0.992  221 ms
+  [130/312] OK  bad_quality_676.jpg                bad_quality   0.992  221 ms
+  [131/312] OK  good_quality_398.jpg               good_quality  0.953  221 ms
+  [132/312] OK  bad_quality_910.jpg                bad_quality   0.996  221 ms
+  [133/312] OK  good_quality_756.jpg               good_quality  0.883  221 ms
+  [134/312] OK  good_quality_523.jpg               good_quality  0.984  221 ms
+  [135/312] OK  bad_quality_490.jpg                bad_quality   0.996  221 ms
+  [136/312] OK  good_quality_805.jpg               good_quality  0.965  221 ms
+  [137/312] OK  good_quality_1092.jpg              good_quality  0.957  221 ms
+  [138/312] OK  good_quality_634.jpg               good_quality  0.934  221 ms
+  [139/312] OK  bad_quality_525.jpg                bad_quality   0.996  221 ms
+  [140/312] ERR good_quality_719.jpg               bad_quality   0.957  221 ms
+  [141/312] OK  good_quality_181.jpg               good_quality  0.926  221 ms
+  [142/312] OK  bad_quality_913.jpg                bad_quality   0.996  221 ms
+  [143/312] OK  bad_quality_2.jpg                  bad_quality   0.934  221 ms
+  [144/312] OK  good_quality_973.jpg               good_quality  0.973  221 ms
+  [145/312] OK  good_quality_547.jpg               good_quality  0.824  221 ms
+  [146/312] ERR good_quality_686.jpg               bad_quality   0.672  221 ms
+  [147/312] OK  good_quality_85.jpg                good_quality  0.984  221 ms
+  [148/312] OK  good_quality_1121.jpg              good_quality  0.996  221 ms
+  [149/312] OK  bad_quality_434.jpg                bad_quality   0.984  221 ms
+  [150/312] OK  bad_quality_391.jpg                bad_quality   0.996  221 ms
+  [151/312] OK  bad_quality_266.jpg                bad_quality   0.992  221 ms
+  [152/312] OK  bad_quality_869.jpg                bad_quality   0.988  221 ms
+  [153/312] OK  good_quality_71.jpg                good_quality  0.988  221 ms
+  [154/312] OK  bad_quality_46.jpg                 bad_quality   0.996  221 ms
+  [155/312] OK  bad_quality_522.jpg                bad_quality   0.996  221 ms
+  [156/312] OK  bad_quality_280.jpg                bad_quality   0.996  221 ms
+  [157/312] OK  bad_quality_838.jpg                bad_quality   0.996  221 ms
+  [158/312] OK  bad_quality_496.jpg                bad_quality   0.996  221 ms
+  [159/312] OK  bad_quality_23.jpg                 bad_quality   0.996  221 ms
+  [160/312] OK  bad_quality_293.jpg                bad_quality   0.996  221 ms
+  [161/312] OK  bad_quality_711.jpg                bad_quality   0.996  221 ms
+  [162/312] OK  good_quality_400.jpg               good_quality  0.977  221 ms
+  [163/312] OK  good_quality_519.jpg               good_quality  0.977  221 ms
+  [164/312] OK  bad_quality_855.jpg                bad_quality   0.996  221 ms
+  [165/312] ERR good_quality_384.jpg               bad_quality   0.992  221 ms
+  [166/312] OK  good_quality_1116.jpg              good_quality  0.938  221 ms
+  [167/312] OK  good_quality_1090.jpg              good_quality  0.977  221 ms
+  [168/312] OK  good_quality_1110.jpg              good_quality  0.992  221 ms
+  [169/312] ERR good_quality_489.jpg               bad_quality   0.840  221 ms
+  [170/312] OK  good_quality_1005.jpg              good_quality  0.945  221 ms
+  [171/312] OK  bad_quality_177.jpg                bad_quality   0.996  221 ms
+  [172/312] OK  bad_quality_459.jpg                bad_quality   0.926  221 ms
+  [173/312] OK  good_quality_1082.jpg              good_quality  0.996  221 ms
+  [174/312] OK  good_quality_89.jpg                good_quality  0.789  221 ms
+  [175/312] OK  good_quality_140.jpg               good_quality  0.957  221 ms
+  [176/312] OK  good_quality_1059.jpg              good_quality  0.980  221 ms
+  [177/312] OK  good_quality_514.jpg               good_quality  0.953  221 ms
+  [178/312] OK  good_quality_1077.jpg              good_quality  0.988  221 ms
+  [179/312] OK  good_quality_692.jpg               good_quality  0.766  221 ms
+  [180/312] OK  bad_quality_797.jpg                bad_quality   0.996  221 ms
+  [181/312] OK  good_quality_20.jpg                good_quality  0.980  221 ms
+  [182/312] OK  good_quality_823.jpg               good_quality  0.992  221 ms
+  [183/312] OK  bad_quality_134.jpg                bad_quality   0.996  221 ms
+  [184/312] OK  bad_quality_541.jpg                bad_quality   0.996  221 ms
+  [185/312] OK  bad_quality_515.jpg                bad_quality   0.996  221 ms
+  [186/312] OK  bad_quality_830.jpg                bad_quality   0.996  221 ms
+  [187/312] OK  good_quality_565.jpg               good_quality  0.672  221 ms
+  [188/312] OK  bad_quality_317.jpg                bad_quality   0.996  221 ms
+  [189/312] OK  good_quality_188.jpg               good_quality  0.996  221 ms
+  [190/312] OK  good_quality_112.jpg               good_quality  0.996  221 ms
+  [191/312] OK  good_quality_448.jpg               good_quality  0.984  221 ms
+  [192/312] OK  good_quality_804.jpg               good_quality  0.996  221 ms
+  [193/312] OK  good_quality_115.jpg               good_quality  0.980  221 ms
+  [194/312] OK  bad_quality_316.jpg                bad_quality   0.996  221 ms
+  [195/312] OK  good_quality_670.jpg               good_quality  0.996  221 ms
+  [196/312] OK  good_quality_1115.jpg              good_quality  0.992  221 ms
+  [197/312] ERR good_quality_798.jpg               bad_quality   0.500  221 ms
+  [198/312] OK  bad_quality_460.jpg                bad_quality   0.969  221 ms
+  [199/312] OK  good_quality_263.jpg               good_quality  0.926  221 ms
+  [200/312] OK  good_quality_1101.jpg              good_quality  0.996  221 ms
+  [201/312] OK  good_quality_872.jpg               good_quality  0.906  221 ms
+  [202/312] OK  good_quality_365.jpg               good_quality  0.996  221 ms
+  [203/312] OK  bad_quality_707.jpg                bad_quality   0.996  221 ms
+  [204/312] OK  good_quality_80.jpg                good_quality  0.992  221 ms
+  [205/312] ERR good_quality_574.jpg               bad_quality   0.746  221 ms
+  [206/312] OK  bad_quality_618.jpg                bad_quality   0.996  221 ms
+  [207/312] OK  good_quality_529.jpg               good_quality  0.590  221 ms
+  [208/312] OK  good_quality_337.jpg               good_quality  0.934  221 ms
+  [209/312] OK  good_quality_703.jpg               good_quality  0.926  221 ms
+  [210/312] OK  bad_quality_472.jpg                bad_quality   0.996  221 ms
+  [211/312] OK  bad_quality_682.jpg                bad_quality   0.996  221 ms
+  [212/312] OK  good_quality_120.jpg               good_quality  0.977  221 ms
+  [213/312] OK  good_quality_841.jpg               good_quality  0.809  221 ms
+  [214/312] OK  bad_quality_380.jpg                bad_quality   0.996  221 ms
+  [215/312] OK  bad_quality_835.jpg                bad_quality   0.996  221 ms
+  [216/312] OK  good_quality_665.jpg               good_quality  0.824  221 ms
+  [217/312] OK  good_quality_724.jpg               good_quality  0.996  221 ms
+  [218/312] OK  good_quality_1000.jpg              good_quality  0.895  221 ms
+  [219/312] OK  good_quality_101.jpg               good_quality  0.988  221 ms
+  [220/312] OK  good_quality_718.jpg               good_quality  0.992  221 ms
+  [221/312] OK  good_quality_900.jpg               good_quality  0.973  221 ms
+  [222/312] OK  good_quality_167.jpg               good_quality  0.988  221 ms
+  [223/312] OK  good_quality_440.jpg               good_quality  0.996  221 ms
+  [224/312] OK  good_quality_527.jpg               good_quality  0.980  221 ms
+  [225/312] OK  good_quality_948.jpg               good_quality  0.840  221 ms
+  [226/312] OK  good_quality_537.jpg               good_quality  0.895  221 ms
+  [227/312] OK  bad_quality_694.jpg                bad_quality   0.996  221 ms
+  [228/312] OK  good_quality_546.jpg               good_quality  0.969  221 ms
+  [229/312] OK  bad_quality_208.jpg                bad_quality   0.996  221 ms
+  [230/312] OK  bad_quality_73.jpg                 bad_quality   0.996  221 ms
+  [231/312] OK  good_quality_60.jpg                good_quality  0.996  221 ms
+  [232/312] OK  good_quality_257.jpg               good_quality  0.855  221 ms
+  [233/312] OK  good_quality_1073.jpg              good_quality  0.996  221 ms
+  [234/312] OK  good_quality_99.jpg                good_quality  0.914  221 ms
+  [235/312] OK  bad_quality_445.jpg                bad_quality   0.977  221 ms
+  [236/312] OK  bad_quality_410.jpg                bad_quality   0.996  221 ms
+  [237/312] OK  bad_quality_800.jpg                bad_quality   0.996  221 ms
+  [238/312] OK  good_quality_993.jpg               good_quality  0.883  221 ms
+  [239/312] OK  good_quality_616.jpg               good_quality  0.531  221 ms
+  [240/312] OK  bad_quality_308.jpg                bad_quality   0.984  221 ms
+  [241/312] OK  good_quality_903.jpg               good_quality  0.945  221 ms
+  [242/312] OK  good_quality_26.jpg                good_quality  0.840  221 ms
+  [243/312] OK  good_quality_84.jpg                good_quality  0.938  221 ms
+  [244/312] OK  bad_quality_728.jpg                bad_quality   0.996  221 ms
+  [245/312] OK  good_quality_935.jpg               good_quality  0.934  221 ms
+  [246/312] ERR good_quality_554.jpg               bad_quality   0.617  221 ms
+  [247/312] OK  good_quality_746.jpg               good_quality  0.695  221 ms
+  [248/312] OK  good_quality_305.jpg               good_quality  0.996  221 ms
+  [249/312] OK  good_quality_64.jpg                good_quality  0.934  221 ms
+  [250/312] OK  good_quality_739.jpg               good_quality  0.938  221 ms
+  [251/312] OK  good_quality_144.jpg               good_quality  0.953  221 ms
+  [252/312] OK  bad_quality_209.jpg                bad_quality   0.996  221 ms
+  [253/312] OK  bad_quality_750.jpg                bad_quality   0.996  221 ms
+  [254/312] OK  bad_quality_243.jpg                bad_quality   0.992  221 ms
+  [255/312] OK  bad_quality_170.jpg                bad_quality   0.996  221 ms
+  [256/312] OK  good_quality_880.jpg               good_quality  0.531  221 ms
+  [257/312] OK  bad_quality_129.jpg                bad_quality   0.957  221 ms
+  [258/312] OK  good_quality_1123.jpg              good_quality  0.996  221 ms
+  [259/312] OK  bad_quality_702.jpg                bad_quality   0.996  221 ms
+  [260/312] OK  bad_quality_753.jpg                bad_quality   0.996  221 ms
+  [261/312] OK  good_quality_933.jpg               good_quality  0.906  221 ms
+  [262/312] OK  bad_quality_688.jpg                bad_quality   0.996  221 ms
+  [263/312] OK  good_quality_901.jpg               good_quality  0.695  221 ms
+  [264/312] OK  bad_quality_677.jpg                bad_quality   0.996  221 ms
+  [265/312] OK  bad_quality_154.jpg                bad_quality   0.996  221 ms
+  [266/312] OK  bad_quality_127.jpg                bad_quality   0.996  221 ms
+  [267/312] OK  bad_quality_861.jpg                bad_quality   0.996  221 ms
+  [268/312] OK  bad_quality_85.jpg                 bad_quality   0.996  221 ms
+  [269/312] ERR good_quality_327.jpg               bad_quality   0.672  221 ms
+  [270/312] OK  good_quality_77.jpg                good_quality  0.996  221 ms
+  [271/312] OK  good_quality_626.jpg               good_quality  0.988  221 ms
+  [272/312] OK  good_quality_1103.jpg              good_quality  0.984  221 ms
+  [273/312] OK  good_quality_75.jpg                good_quality  0.973  221 ms
+  [274/312] OK  bad_quality_887.jpg                bad_quality   0.996  221 ms
+  [275/312] OK  good_quality_3.jpg                 good_quality  0.996  221 ms
+  [276/312] OK  bad_quality_614.jpg                bad_quality   0.996  221 ms
+  [277/312] OK  bad_quality_207.jpg                bad_quality   0.996  221 ms
+  [278/312] OK  bad_quality_30.jpg                 bad_quality   0.996  221 ms
+  [279/312] OK  good_quality_751.jpg               good_quality  0.973  221 ms
+  [280/312] OK  bad_quality_470.jpg                bad_quality   0.996  221 ms
+  [281/312] OK  bad_quality_219.jpg                bad_quality   0.996  221 ms
+  [282/312] OK  bad_quality_76.jpg                 bad_quality   0.988  221 ms
+  [283/312] OK  good_quality_9.jpg                 good_quality  0.992  221 ms
+  [284/312] ERR good_quality_506.jpg               bad_quality   0.500  221 ms
+  [285/312] OK  good_quality_147.jpg               good_quality  0.789  221 ms
+  [286/312] OK  bad_quality_775.jpg                bad_quality   0.996  221 ms
+  [287/312] OK  bad_quality_696.jpg                bad_quality   0.996  221 ms
+  [288/312] OK  bad_quality_307.jpg                bad_quality   0.996  221 ms
+  [289/312] OK  good_quality_4.jpg                 good_quality  0.984  221 ms
+  [290/312] OK  bad_quality_817.jpg                bad_quality   0.977  221 ms
+  [291/312] OK  good_quality_274.jpg               good_quality  0.965  221 ms
+  [292/312] OK  bad_quality_83.jpg                 bad_quality   0.996  221 ms
+  [293/312] OK  good_quality_730.jpg               good_quality  0.957  221 ms
+  [294/312] OK  bad_quality_847.jpg                bad_quality   0.996  221 ms
+  [295/312] OK  good_quality_940.jpg               good_quality  0.883  221 ms
+  [296/312] OK  good_quality_149.jpg               good_quality  0.977  221 ms
+  [297/312] ERR good_quality_469.jpg               bad_quality   0.500  221 ms
+  [298/312] OK  bad_quality_538.jpg                bad_quality   0.996  221 ms
+  [299/312] ERR good_quality_215.jpg               bad_quality   0.766  221 ms
+  [300/312] OK  bad_quality_606.jpg                bad_quality   0.996  221 ms
+  [301/312] OK  bad_quality_493.jpg                bad_quality   0.996  221 ms
+  [302/312] OK  bad_quality_859.jpg                bad_quality   0.996  221 ms
+  [303/312] OK  bad_quality_156.jpg                bad_quality   0.996  221 ms
+  [304/312] OK  bad_quality_608.jpg                bad_quality   0.996  221 ms
+  [305/312] OK  bad_quality_507.jpg                bad_quality   0.996  221 ms
+  [306/312] OK  bad_quality_464.jpg                bad_quality   0.996  221 ms
+  [307/312] OK  bad_quality_87.jpg                 bad_quality   0.996  221 ms
+  [308/312] OK  good_quality_273.jpg               good_quality  0.961  221 ms
+  [309/312] OK  good_quality_687.jpg               good_quality  0.914  221 ms
+  [310/312] OK  good_quality_552.jpg               good_quality  0.957  221 ms
+  [311/312] OK  bad_quality_248.jpg                bad_quality   0.996  221 ms
+  [312/312] OK  bad_quality_444.jpg                bad_quality   0.996  221 ms
+
+====================================================================
+ RESULTADO — modelo ejecutándose en XIAO ESP32-S3
+====================================================================
+              precision    recall  f1-score   support
+
+ bad_quality      0.883     1.000     0.938       143
+good_quality      1.000     0.888     0.940       169
+
+    accuracy                          0.939       312
+   macro avg      0.941     0.944     0.939       312
+weighted avg      0.946     0.939     0.939       312
+
+Accuracy : 0.9391
+F1 macro : 0.9391
+Imágenes : 312 procesadas, 0 fallidas
+
+Matriz de confusión (filas = real, columnas = predicho)
+                 bad_quality    good_quality
+ bad_quality             143               0
+good_quality              19             150
+
+Latencia de inferencia medida en la placa
+  media  : 221.23 ms
+  mínimo : 221.21 ms
+  máximo : 221.25 ms
+  desv.  : 0.01 ms
+
+Confianza media
+  aciertos : 0.9531
+  errores  : 0.7274
+
+Imágenes mal clasificadas:
+  good_quality_18.jpg                real=good_quality  pred=bad_quality   conf=0.871
+  good_quality_94.jpg                real=good_quality  pred=bad_quality   conf=0.883
+  good_quality_413.jpg               real=good_quality  pred=bad_quality   conf=0.766
+  good_quality_490.jpg               real=good_quality  pred=bad_quality   conf=0.809
+  good_quality_710.jpg               real=good_quality  pred=bad_quality   conf=0.500
+  good_quality_589.jpg               real=good_quality  pred=bad_quality   conf=0.695
+  good_quality_501.jpg               real=good_quality  pred=bad_quality   conf=0.840
+  good_quality_816.jpg               real=good_quality  pred=bad_quality   conf=0.695
+  good_quality_719.jpg               real=good_quality  pred=bad_quality   conf=0.957
+  good_quality_686.jpg               real=good_quality  pred=bad_quality   conf=0.672
+  good_quality_384.jpg               real=good_quality  pred=bad_quality   conf=0.992
+  good_quality_489.jpg               real=good_quality  pred=bad_quality   conf=0.840
+  good_quality_798.jpg               real=good_quality  pred=bad_quality   conf=0.500
+  good_quality_574.jpg               real=good_quality  pred=bad_quality   conf=0.746
+  good_quality_554.jpg               real=good_quality  pred=bad_quality   conf=0.617
+  good_quality_327.jpg               real=good_quality  pred=bad_quality   conf=0.672
+  good_quality_506.jpg               real=good_quality  pred=bad_quality   conf=0.500
+  good_quality_469.jpg               real=good_quality  pred=bad_quality   conf=0.500
+  good_quality_215.jpg               real=good_quality  pred=bad_quality   conf=0.766
+
+Tiempo total: 184.7 s
+Resultados guardados en: resultados_xiao_bnfus.csv
+
+--------------------------------------------------------------------
+Compara este F1 con el obtenido en Colab (0.9807 en prueba).
+Si coinciden, el modelo desplegado es correcto y los fallos en
+operación real provienen de la captura, no del modelo.
+--------------------------------------------------------------------
+exit=0

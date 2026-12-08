@@ -1,0 +1,19 @@
+Abriendo COM9 ...
+    Placa detectada: versión v4, entrada 96x96, 2 clases
+    Resultado: good_quality (0.840), 221.30 ms
+
+PERF,conv=187383,mul=0,add=0,pool=7748,fc=233,softmax=79,dsp=4665,nn=207857,total=221299
+
+Desglose de una inferencia (medido en la placa)
+------------------------------------------------------------
+  Conv2D                                187.38 ms    84.7 %
+  MUL (BatchNorm)                         0.00 ms     0.0 %
+  ADD (BatchNorm)                         0.00 ms     0.0 %
+  MaxPool                                 7.75 ms     3.5 %
+  FullyConnected                          0.23 ms     0.1 %
+  Softmax                                 0.08 ms     0.0 %
+  Resto de la red (MEAN, intérprete)     12.41 ms     5.6 %
+  Preprocesado (DSP)                      4.67 ms     2.1 %
+  Otros dentro de run_classifier          8.78 ms     4.0 %
+------------------------------------------------------------
+  TOTAL run_classifier                  221.30 ms   100.0 %

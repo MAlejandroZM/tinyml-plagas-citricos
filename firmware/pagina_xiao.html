@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clasificador de plagas</title>
+<style>
+/*ESTILO_COMUN*/
+  .marco-img img.foto { image-rendering: auto; }
+  .fila-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+<!--
+  Página que sirve la XIAO ESP32-S3 desde su propia red Wi-Fi (XIAO-Plagas,
+  http://192.168.4.1), sin computadora. firmware/generar_pagina_xiao.py la
+  comprime, le agrega los estilos de demo_web/index.html y escribe pagina.h.
+-->
+<div class="contenedor">
+  <header>
+    <div>
+      <h1>Clasificador de plagas en hojas de naranjo</h1>
+      <p class="subtitulo">MobileNetV2 int8 ejecutándose en la XIAO ESP32-S3 Sense · TinyML · sin computadora</p>
+    </div>
+    <div class="cabecera-der">
+      <div class="estado" id="estado"><span class="punto"></span><span id="estado-texto">Conectando con la placa…</span></div>
+    </div>
+  </header>
+
+  <div class="aviso" id="aviso" hidden></div>
+
+  <div class="fuentes">
+    <div class="segmentado grande" role="group" aria-label="Fuente de la imagen">
+      <button type="button" data-fuente="camara" aria-pressed="true">Cámara de la placa</button>
+      <button type="button" data-fuente="enviar" aria-pressed="false">Foto o microSD</button>
+    </div>
+  </div>
+
+  <div class="rejilla">
+    <section class="tarjeta">
+      <h2>Lo que ve el modelo</h2>
+      <p class="nota">La entrada exacta de la red: 160 × 160 píxeles en RGB.</p>
+      <div class="marco-img" id="marco">
+        <img id="img-entrada" alt="Imagen que entra al modelo" hidden>
+        <div class="vacio" id="img-vacia">Esperando la primera imagen…</div>
+      </div>
+      <p class="pie-img" id="pie-img"></p>
+
+      <div class="controles" id="controles-camara">
+        <div class="fila-control">
+          <span>Captura</span>
+          <div class="segmentado" role="group" aria-label="Modo de captura">
+            <button type="button" data-cmd="CAP,1" data-grupo="modo" data-valor="1">1024×768, recorte de 640</button>
+            <button type="button" data-cmd="CAP,0" data-grupo="modo" data-valor="0">240×240</button>
+          </div>
+        </div>
+        <div class="fila-control">
+          <span>Sensor</span>
+          <div class="segmentado" role="group" aria-label="Ajuste del sensor">
+            <button type="button" data-cmd="AJ,0" data-grupo="ajuste" data-valor="0">De fábrica</button>
+            <button type="button" data-cmd="AJ,1" data-grupo="ajuste" data-valor="1">Nitidez +3, sin reducción de ruido</button>
+          </div>
+        </div>
+        <div class="fila-control">
+          <span></span>
+          <button type="button" class="boton" id="pausar">Pausar la cámara</button>
+        </div>
+      </div>
+
+      <div class="controles" id="controles-enviar" hidden>
+        <label class="soltar" id="soltar">
+          <input type="file" id="archivo" accept="image/*" hidden>
+          <span class="solo-tactil"><strong>Toca aquí para tomar una foto</strong><br>
+          <span style="font-size:13px">o para elegirla de la galería</span></span>
+          <span class="solo-pc"><strong>Arrastra una foto aquí</strong> o haz clic para elegirla</span>
+        </label>
+        <div class="fila-control">
+          <span>Encuadre</span>
+          <select id="ajuste-foto">
+            <option value="rellenar">Completar a cuadrado (hoja entera)</option>
+            <option value="recortar">Recortar el cuadro central</option>
+          </select>
+        </div>
+        <p class="nota" style="margin:0">El navegador reduce la foto a 160 × 160 y la placa la clasifica. Funciona mejor con una hoja centrada sobre un fondo liso, como en el conjunto de entrenamiento.</p>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Resultado de la placa</h2>
+      <div class="veredicto">
+        <span class="chip" id="chip"></span>
+        <span class="nombre" id="veredicto">—</span>
+        <span class="conf" id="confianza"></span>
+      </div>
+      <p class="explica" id="explica">La placa clasifica y esta página muestra el resultado.</p>
+      <p class="real" id="real"></p>
+
+      <div class="barras" id="barras"></div>
+      <div class="leyenda-umbral"><i></i> umbral de confianza: 70 %; por debajo, la placa responde «sin clasificar»</div>
+      <div class="fila-control" style="margin-top:10px">
+        <span>Giros</span>
+        <div class="segmentado" role="group" aria-label="Promedio de giros">
+          <button type="button" data-cmd="TTA,1" data-grupo="tta" data-valor="true">Promediar los 4 giros</button>
+          <button type="button" data-cmd="TTA,0" data-grupo="tta" data-valor="false">Una sola vista</button>
+        </div>
+      </div>
+      <p class="nota" style="margin:4px 0 0">Con el promedio, la placa clasifica la imagen girada 0, 90, 180 y 270° y promedia las cuatro salidas: la respuesta ya no cambia al girar la hoja, a cambio de cuatro inferencias por resultado.</p>
+
+      <div class="metricas">
+        <div class="metrica"><div class="t">Inferencia</div><div class="v" id="m-inf">—</div><div class="s" id="m-inf-prom">&nbsp;</div></div>
+        <div class="metrica"><div class="t" id="m-cap-t">Captura</div><div class="v" id="m-cap">—</div><div class="s" id="m-cap-s">&nbsp;</div></div>
+        <div class="metrica"><div class="t">Clasificaciones</div><div class="v" id="m-n">—</div><div class="s">desde el arranque</div></div>
+        <div class="metrica"><div class="t">SRAM interna libre</div><div class="v" id="m-heap">—</div><div class="s">la arena del modelo va en PSRAM</div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="tarjeta" id="galeria-tarjeta" hidden>
+    <div class="fila-control" style="justify-content:space-between">
+      <div>
+        <h2>Imágenes de la microSD</h2>
+        <p class="nota" style="margin:0" id="sd-nota">Leyendo la microSD…</p>
+      </div>
+      <div class="fila-botones">
+        <select id="giro-sd" title="Gira las imágenes antes de clasificarlas">
+          <option value="0">Sin girar</option><option value="1">Giradas 90°</option>
+          <option value="2">Giradas 180°</option><option value="3">Giradas 270°</option>
+        </select>
+        <button type="button" class="boton primario" id="evaluar" disabled>Evaluar todas en la placa</button>
+        <button type="button" class="boton" id="cancelar" hidden>Detener</button>
+        <button type="button" class="boton" id="releer">Volver a leer la microSD</button>
+      </div>
+    </div>
+    <div class="evaluacion" id="evaluacion">
+      <div>
+        <div class="nota" style="margin:0" id="eval-titulo">Evaluación en la placa</div>
+        <div class="progreso"><div id="eval-barra"></div></div>
+        <div class="grande-num" id="eval-exactitud">—</div>
+        <div class="nota" id="eval-detalle"></div>
+        <ul class="errores" id="eval-errores"></ul>
+      </div>
+      <div>
+        <div class="nota" style="margin:0 0 6px">Matriz de confusión (filas: clase real; columnas: clase con mayor probabilidad)</div>
+        <table class="matriz" id="eval-matriz"></table>
+      </div>
+    </div>
+    <div class="galeria" id="galeria"></div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Últimas clasificaciones</h2>
+    <p class="nota">La más reciente a la izquierda.</p>
+    <div class="historial" id="historial"><span class="vacio-hist">Todavía no hay clasificaciones.</span></div>
+  </section>
+
+  <footer id="pie">Red Wi-Fi XIAO-Plagas · http://192.168.4.1 · Desarrollo de un sistema TinyML para la clasificación de plagas en cultivos mediante redes neuronales convolucionales ligeras · UPV</footer>
+</div>
+
+<script>
+const CLASES = ['acaro_texas', 'minador', 'sana'];
+const NOMBRES = { acaro_texas: 'Ácaro de Texas', minador: 'Minador', sana: 'Sana', sin_clasificar: 'Sin clasificar',
+                  sin_hoja: 'Sin hoja a la vista' };
+const GIROS = { 0: 'sin girar', 1: 'giradas 90°', 2: 'giradas 180°', 3: 'giradas 270°' };
+const FUENTES = { camara: 'Cámara de la placa', celular: 'Foto enviada desde el celular',
+                  microsd: 'Imagen de la microSD', computadora: 'Imagen enviada desde la computadora' };
+const MODOS = { 0: 'cámara a 240×240, reducida a 160', 1: 'cámara a 1024×768, recorte central de 640, reducido a 160' };
+const AJUSTES = { 0: 'sensor de fábrica', 1: 'nitidez +3, sin reducción de ruido' };
+
+const $ = (id) => document.getElementById(id);
+const color = (c) => `var(--${CLASES.includes(c) ? c : 'sin_clasificar'})`;
+const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
+let estado = {};
+let fuente = 'camara';
+let fuenteDecidida = false;
+let ultimoN = 0;
+let enviando = false;
+let galeriaCargada = false;
+const historial = [];
+const tiempos = [];
+
+// ---------------------------------------------------------------- comunicación
+async function api(ruta, opciones = {}) {
+  const r = await fetch(ruta, { cache: 'no-store', ...opciones });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || `error ${r.status}`);
+  return d;
+}
+const comando = (c) => api(`/api/comando?c=${encodeURIComponent(c)}`, { method: 'POST' }).catch((e) => avisar(e.message));
+
+function avisar(msg) {
+  const a = $('aviso');
+  a.textContent = msg;
+  a.hidden = false;
+  clearTimeout(avisar.t);
+  avisar.t = setTimeout(() => { a.hidden = true; }, 6000);
+}
+
+function conectado(si) {
+  $('estado').classList.toggle('conectada', si);
+  if (!si) { $('estado-texto').textContent = 'Sin conexión: conéctate a la red Wi-Fi XIAO-Plagas'; return; }
+  const sd = estado.sd && estado.sd.ok ? `microSD: ${estado.sd.imagenes} imágenes` : 'sin microSD';
+  $('estado-texto').textContent = `Placa conectada · ${estado.red} · ${sd}`;
+  if (estado.modelo) $('pie').textContent = `Modelo ${estado.modelo}${estado.tta ? ' con promedio de 4 giros' : ''}`
+    + ' · red Wi-Fi XIAO-Plagas · http://192.168.4.1';
+}
+
+async function ciclo() {
+  for (;;) {
+    try {
+      estado = await api('/api/estado');
+      conectado(true);
+      aplicar(estado);
+    } catch (e) {
+      conectado(false);
+    }
+    await dormir(400);
+  }
+}
+
+// ---------------------------------------------------------------- estado
+function aplicar(e) {
+  for (const b of document.querySelectorAll('[data-grupo]')) {
+    b.setAttribute('aria-pressed', String(String(e[b.dataset.grupo]) === b.dataset.valor));
+  }
+  $('pausar').textContent = e.camara ? 'Pausar la cámara' : 'Reanudar la cámara';
+  if (!fuenteDecidida) {           // al abrir, se adopta el modo en que está la placa
+    fuenteDecidida = true;
+    cambiarFuente(e.camara ? 'camara' : 'enviar', false);
+  }
+  if (e.n && e.n !== ultimoN) {
+    ultimoN = e.n;
+    mostrarResultado(e);
+    agregarHistorial(e);
+    cargarPrevia(e.n);
+    if (enviando && e.fuente !== 'camara') terminarEnvio();
+  }
+  if (e.eval && e.eval.total) mostrarEvaluacion(e.eval);
+}
+
+// ---------------------------------------------------------------- resultado
+function construirBarras() {
+  $('barras').innerHTML = CLASES.map((c) => `
+    <div class="barra" data-clase="${c}">
+      <div class="etq"><i style="background:${color(c)}"></i>${NOMBRES[c]}</div>
+      <div class="pista"><div class="relleno" style="background:${color(c)}"></div><div class="umbral"></div></div>
+      <div class="valor">—</div>
+    </div>`).join('');
+}
+
+const probsDe = (e) => Object.fromEntries(e.clases.map((c, i) => [c, e.prob[i]]));
+const masProbable = (p) => {           // sin hoja no se ejecuta el modelo: todas son cero
+  const m = CLASES.reduce((a, b) => ((p[b] ?? 0) > (p[a] ?? 0) ? b : a), CLASES[0]);
+  return (p[m] ?? 0) > 0 ? m : 'sin_hoja';
+};
+
+function mostrarResultado(e) {
+  const probs = probsDe(e);
+  const mejor = masProbable(probs);
+  const v = e.veredicto;
+  $('chip').style.background = color(v);
+  $('veredicto').textContent = NOMBRES[v] || v;
+  $('confianza').textContent = v === 'sin_clasificar' || v === 'sin_hoja' ? '' : `${(e.conf * 100).toFixed(1)} %`;
+  $('explica').textContent = v === 'sin_hoja'
+    ? `Solo el ${(e.hoja * 100).toFixed(0)} % de la imagen parece hoja (mínimo ${(e.umbral_hoja * 100).toFixed(0)} %): acerca la hoja a la cámara.`
+    : v === 'sin_clasificar'
+    ? `La clase más probable (${NOMBRES[mejor]}, ${(probs[mejor] * 100).toFixed(1)} %) no supera el umbral de 70 %.`
+    : (FUENTES[e.fuente] || e.fuente);
+  for (const fila of $('barras').children) {
+    const p = probs[fila.dataset.clase] ?? 0;
+    fila.querySelector('.relleno').style.width = `${(p * 100).toFixed(1)}%`;
+    fila.querySelector('.valor').textContent = `${(p * 100).toFixed(1)} %`;
+  }
+  const real = $('real');
+  if (e.real) {
+    const ok = mejor === e.real;
+    real.innerHTML = `Clase real: <b>${NOMBRES[e.real]}</b> · ` +
+      (ok ? '<span class="bien">✓ acierto</span>' : `<span class="mal">✗ error (la más probable es ${NOMBRES[mejor]})</span>`);
+    real.classList.add('visible');
+  } else {
+    real.classList.remove('visible');
+  }
+  const vistas = e.vistas || 1;            // 4 = promedio de los cuatro giros
+  if (e.t_inf > 0) tiempos.push(e.t_inf / vistas);
+  if (tiempos.length > 50) tiempos.shift();
+  const prom = tiempos.length > 3 ? tiempos.slice(3) : tiempos;
+  $('m-inf').innerHTML = e.t_inf > 0 ? `${(e.t_inf / vistas).toFixed(0)}<small>ms</small>` : '—';
+  $('m-inf-prom').textContent = !(e.t_inf > 0) ? 'sin hoja no se ejecuta el modelo'
+    : `promedio ${(prom.reduce((a, b) => a + b, 0) / prom.length).toFixed(1)} ms`
+    + (vistas > 1 ? ` · ${vistas} giros: ${e.t_inf.toFixed(0)} ms` : '');
+  const deCamara = e.fuente === 'camara';
+  $('m-cap-t').textContent = deCamara ? 'Captura' : 'Entrada';
+  $('m-cap-s').textContent = deCamara ? 'cámara, reducción y tabla' : 'conversión con la tabla';
+  $('m-cap').innerHTML = `${e.t_cap.toFixed(1)}<small>ms</small>`;
+  $('m-n').textContent = e.n;
+  $('m-heap').innerHTML = `${Math.round(e.heap / 1024)}<small>KB</small>`;
+  $('pie-img').textContent = deCamara ? `${MODOS[e.modo]} · ${AJUSTES[e.ajuste]}`
+    : `${FUENTES[e.fuente] || e.fuente}${e.nombre ? ' · ' + e.nombre : ''}`;
+}
+
+function ponerImagen(src) {
+  $('img-entrada').src = src;
+  $('img-entrada').hidden = false;
+  $('img-vacia').hidden = true;
+}
+
+function cargarPrevia(n) {
+  const img = new Image();
+  img.onload = () => {
+    if (n !== ultimoN) return;
+    ponerImagen(img.src);
+    const c = document.createElement('canvas');
+    c.width = c.height = 108;
+    c.getContext('2d').drawImage(img, 0, 0, 108, 108);
+    const h = historial.find((x) => x.n === n);
+    if (h) { h.img = c.toDataURL('image/jpeg', 0.8); pintarHistorial(); }
+  };
+  img.src = `/api/previa.jpg?n=${n}`;
+}
+
+function agregarHistorial(e) {
+  historial.unshift({ n: e.n, e, img: null });
+  if (historial.length > 14) historial.pop();
+  pintarHistorial();
+}
+
+function pintarHistorial() {
+  $('historial').innerHTML = historial.map((h) => {
+    const e = h.e;
+    const pie = e.veredicto === 'sin_clasificar' || e.veredicto === 'sin_hoja' ? '' : ` ${(e.conf * 100).toFixed(0)} %`;
+    const marca = e.real ? (e.real === masProbable(probsDe(e)) ? ' ✓' : ' ✗') : '';
+    const fuenteCorta = { camara: 'cámara', celular: 'celular', microsd: 'microSD', computadora: 'PC' }[e.fuente] || e.fuente;
+    return `<div class="hist" title="${NOMBRES[e.veredicto] || e.veredicto}${pie} · ${fuenteCorta}${e.nombre ? ' · ' + e.nombre : ''}">
+      <div class="mini" style="border-bottom-color:${color(e.veredicto)}">${h.img ? `<img src="${h.img}" alt="">` : ''}</div>
+      <b>${NOMBRES[e.veredicto] || e.veredicto}${marca}</b>${pie || '&nbsp;'} · ${fuenteCorta}
+    </div>`;
+  }).join('') || '<span class="vacio-hist">Todavía no hay clasificaciones.</span>';
+}
+
+// ---------------------------------------------------------------- fuente
+function cambiarFuente(f, enviar = true) {
+  fuente = f;
+  for (const b of document.querySelectorAll('[data-fuente]')) b.setAttribute('aria-pressed', String(b.dataset.fuente === f));
+  $('controles-camara').hidden = f !== 'camara';
+  $('controles-enviar').hidden = f !== 'enviar';
+  $('galeria-tarjeta').hidden = f !== 'enviar';
+  if (enviar) comando(f === 'camara' ? 'CAMARA,1' : 'CAMARA,0');
+  if (f === 'enviar') cargarGaleria(false);
+}
+for (const b of document.querySelectorAll('[data-fuente]')) b.addEventListener('click', () => cambiarFuente(b.dataset.fuente));
+for (const b of document.querySelectorAll('[data-cmd]')) b.addEventListener('click', () => comando(b.dataset.cmd));
+$('pausar').addEventListener('click', () => comando(estado.camara ? 'CAMARA,0' : 'CAMARA,1'));
+
+// ---------------------------------------------------------------- foto del celular
+function terminarEnvio() {
+  enviando = false;
+  $('marco').classList.remove('ocupado');
+}
+
+function rint(x) {          // redondeo al par, como np.round
+  const f = Math.floor(x), d = x - f;
+  return d > 0.5 ? f + 1 : d < 0.5 ? f : (f % 2 === 0 ? f : f + 1);
+}
+
+/* Bilineal con centros de píxel y sin suavizado, como tf.image.resize y el
+ * firmware de la cámara: de n×n (RGBA) a m×m (RGB). */
+function reducir(rgba, n, m) {
+  const esc = n / m;
+  const ejes = () => {
+    const i0 = new Int32Array(m), i1 = new Int32Array(m), w = new Float32Array(m);
+    for (let o = 0; o < m; o++) {
+      const f = Math.max((o + 0.5) * esc - 0.5, 0);
+      i0[o] = Math.floor(f); i1[o] = Math.min(i0[o] + 1, n - 1); w[o] = f - i0[o];
+    }
+    return [i0, i1, w];
+  };
+  const [y0, y1, wy] = ejes();
+  const [x0, x1, wx] = ejes();
+  const out = new Uint8Array(m * m * 3);
+  for (let oy = 0; oy < m; oy++) {
+    for (let ox = 0; ox < m; ox++) {
+      for (let k = 0; k < 3; k++) {
+        const a = rgba[(y0[oy] * n + x0[ox]) * 4 + k], b = rgba[(y0[oy] * n + x1[ox]) * 4 + k];
+        const c = rgba[(y1[oy] * n + x0[ox]) * 4 + k], d = rgba[(y1[oy] * n + x1[ox]) * 4 + k];
+        const arriba = a + (b - a) * wx[ox], abajo = c + (d - c) * wx[ox];
+        out[(oy * m + ox) * 3 + k] = Math.min(255, Math.max(0, rint(arriba + (abajo - arriba) * wy[oy])));
+      }
+    }
+  }
+  return out;
+}
+
+function colorBorde(img, w, h) {
+  const t = document.createElement('canvas');
+  const s = 64 / Math.max(w, h);
+  t.width = Math.max(2, Math.round(w * s));
+  t.height = Math.max(2, Math.round(h * s));
+  const g = t.getContext('2d');
+  g.drawImage(img, 0, 0, t.width, t.height);
+  const d = g.getImageData(0, 0, t.width, t.height).data;
+  const canales = [[], [], []];
+  for (let y = 0; y < t.height; y++) {
+    for (let x = 0; x < t.width; x++) {
+      if (x && y && x < t.width - 1 && y < t.height - 1) continue;
+      const i = (y * t.width + x) * 4;
+      for (let k = 0; k < 3; k++) canales[k].push(d[i + k]);
+    }
+  }
+  const [r, gg, b] = canales.map((a) => a.sort((p, q) => p - q)[a.length >> 1]);
+  return `rgb(${r},${gg},${b})`;
+}
+
+/* Como preparar_foto() de servidor_demo.py: cuadrada, a 640 y luego a 160. */
+async function prepararFoto(archivo, ajuste) {
+  const url = URL.createObjectURL(archivo);
+  try {
+    const img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const c = document.createElement('canvas');
+    c.width = c.height = 640;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = 'high';
+    if (ajuste === 'recortar') {
+      const s = Math.min(w, h);
+      g.drawImage(img, (w - s) / 2, (h - s) / 2, s, s, 0, 0, 640, 640);
+    } else {
+      const k = 640 / Math.max(w, h);
+      g.fillStyle = colorBorde(img, w, h);
+      g.fillRect(0, 0, 640, 640);
+      g.drawImage(img, (640 - w * k) / 2, (640 - h * k) / 2, w * k, h * k);
+    }
+    return reducir(g.getImageData(0, 0, 640, 640).data, 640, 160);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function rgbADataURL(rgb, lado) {
+  const c = document.createElement('canvas');
+  c.width = c.height = lado;
+  const g = c.getContext('2d');
+  const im = g.createImageData(lado, lado);
+  for (let i = 0, j = 0; i < rgb.length; i += 3, j += 4) {
+    im.data[j] = rgb[i]; im.data[j + 1] = rgb[i + 1]; im.data[j + 2] = rgb[i + 2]; im.data[j + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  return c.toDataURL('image/png');
+}
+
+async function enviarArchivo(archivo) {
+  if (enviando) return;
+  if (!archivo || !archivo.type.startsWith('image/')) { avisar('Elige un archivo de imagen'); return; }
+  enviando = true;
+  $('marco').classList.add('ocupado');
+  try {
+    const rgb = await prepararFoto(archivo, $('ajuste-foto').value);
+    ponerImagen(rgbADataURL(rgb, 160));
+    const fd = new FormData();
+    fd.append('img', new Blob([rgb], { type: 'application/octet-stream' }), 'img.rgb');
+    const nombre = (archivo.name || 'foto').replace(/\.[^.]*$/, '');
+    await api(`/api/clasificar?nombre=${encodeURIComponent(nombre)}`, { method: 'POST', body: fd });
+    setTimeout(() => { if (enviando) terminarEnvio(); }, 15000);
+  } catch (e) {
+    avisar(`No se pudo clasificar: ${e.message}`);
+    terminarEnvio();
+  }
+}
+
+$('archivo').addEventListener('change', (e) => { enviarArchivo(e.target.files[0]); e.target.value = ''; });
+const zona = $('soltar');
+zona.addEventListener('dragover', (e) => { e.preventDefault(); zona.classList.add('encima'); });
+zona.addEventListener('dragleave', () => zona.classList.remove('encima'));
+zona.addEventListener('drop', (e) => { e.preventDefault(); zona.classList.remove('encima'); enviarArchivo(e.dataTransfer.files[0]); });
+
+// ---------------------------------------------------------------- microSD
+async function cargarGaleria(forzar) {
+  if (galeriaCargada && !forzar) return;
+  galeriaCargada = true;
+  let d;
+  try { d = await api('/api/sd'); } catch (e) { galeriaCargada = false; return; }
+  const nota = $('sd-nota');
+  $('evaluar').disabled = !d.ok || !d.imagenes.length;
+  if (!d.ok) {
+    nota.textContent = 'La placa no tiene microSD o no la pudo leer.';
+    $('galeria').innerHTML = '';
+    return;
+  }
+  if (!d.imagenes.length) {
+    nota.textContent = 'La microSD no tiene imágenes de prueba. Cópialas desde la página de la computadora (botón «Copiar a la microSD»).';
+    $('galeria').innerHTML = '';
+    return;
+  }
+  nota.textContent = `${d.imagenes.length} imágenes de prueba de CitrusUAT, que el modelo nunca vio al entrenar. Toca una para clasificarla en la placa.`;
+  $('galeria').innerHTML = CLASES.map((c) => `
+    <div><h3><i style="background:${color(c)}"></i>${NOMBRES[c]}</h3>
+    <div class="miniaturas">${d.imagenes.filter((x) => x[0] === c).map((x) =>
+      `<button type="button" title="${x[1]}" data-clase="${x[0]}" data-nombre="${x[1]}"><img alt="${x[1]}"></button>`).join('')}</div></div>`).join('');
+  const botones = [...$('galeria').querySelectorAll('button')];
+  for (const b of botones) {
+    b.addEventListener('click', () => {
+      if (enviando || (estado.eval && estado.eval.activa)) return;
+      enviando = true;
+      $('marco').classList.add('ocupado');
+      api(`/api/clasificar_sd?f=${encodeURIComponent(b.dataset.clase + '/' + b.dataset.nombre)}&giro=${$('giro-sd').value}`,
+          { method: 'POST' })
+        .then(() => setTimeout(() => { if (enviando) terminarEnvio(); }, 15000))
+        .catch((e) => { avisar(e.message); terminarEnvio(); });
+    });
+  }
+  // Miniaturas de una en una: la placa atiende una petición a la vez
+  const cola = botones.slice();
+  const siguiente = () => {
+    const b = cola.shift();
+    if (!b) return;
+    const im = b.querySelector('img');
+    im.onload = im.onerror = siguiente;
+    im.src = `/sd/mini?f=${encodeURIComponent(b.dataset.clase + '/' + b.dataset.nombre)}`;
+  };
+  siguiente();
+}
+
+$('releer').addEventListener('click', async () => {
+  await comando('SDLISTAR');
+  await dormir(1500);
+  cargarGaleria(true);
+});
+$('evaluar').addEventListener('click', () => api(`/api/evaluar_sd?giro=${$('giro-sd').value}`, { method: 'POST' })
+  .catch((e) => avisar(e.message)));
+$('cancelar').addEventListener('click', () => api('/api/cancelar', { method: 'POST' }).catch(() => {}));
+
+function mostrarEvaluacion(ev) {
+  $('evaluar').disabled = ev.activa;
+  $('cancelar').hidden = !ev.activa;
+  $('evaluacion').classList.add('visible');
+  $('eval-barra').style.width = `${(100 * ev.k / ev.total).toFixed(1)}%`;
+  const giro = GIROS[ev.giro] || '';
+  $('eval-titulo').textContent = ev.activa ? `Evaluando en la placa (${giro})… ${ev.k} de ${ev.total}`
+    : (ev.k < ev.total ? `Evaluación detenida en ${ev.k} de ${ev.total} (${giro})`
+                       : `Evaluación terminada: ${ev.total} imágenes, ${giro}`);
+  if (!ev.k) return;
+  $('eval-exactitud').textContent = `${ev.aciertos} de ${ev.k} aciertos · ${(100 * ev.aciertos / ev.k).toFixed(1)} %`;
+  const vistas = (estado && estado.vistas) || 1;
+  $('eval-detalle').textContent = `Inferencia media en la placa: ${(ev.t_inf / vistas).toFixed(1)} ms`
+    + (vistas > 1 ? ` por inferencia (${vistas} por hoja: promedio de los giros)` : '')
+    + '. Se cuenta la clase con mayor probabilidad, como en la validación por serial.';
+  const errores = ev.errores.split(';').filter(Boolean).map((s) => s.split('|'));
+  $('eval-errores').innerHTML = errores.map(([nom, real, pred, conf]) =>
+    `<li>${nom}: ${NOMBRES[real]} → ${NOMBRES[pred]} (${(conf * 100).toFixed(0)} %)</li>`).join('');
+  for (const b of document.querySelectorAll('.miniaturas button')) {
+    b.classList.toggle('error-eval', errores.some((x) => x[0] === b.dataset.nombre));
+  }
+  const max = Math.max(1, ...ev.matriz.flat());
+  $('eval-matriz').innerHTML =
+    `<tr><th></th>${CLASES.map((c) => `<th>${NOMBRES[c]}</th>`).join('')}</tr>` +
+    ev.matriz.map((fila, i) => `<tr><th class="fila">${NOMBRES[CLASES[i]]}</th>${fila.map((v) => {
+      const a = v / max;
+      return `<td style="background:rgba(42,120,214,${(0.08 + 0.85 * a).toFixed(2)}); color:${a > 0.5 ? '#fff' : 'var(--tinta)'}">${v}</td>`;
+    }).join('')}</tr>`).join('');
+}
+
+// ---------------------------------------------------------------- arranque
+construirBarras();
+cambiarFuente('camara', false);      // provisional, hasta saber el estado de la placa
+ciclo();
+</script>
+</body>
+</html>

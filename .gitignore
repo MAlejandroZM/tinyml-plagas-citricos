@@ -1,0 +1,18 @@
+# Conjuntos de datos completos (ver datos/README.md)
+datos/lemon_dataset/
+citrusuat_local/
+naranjo_local/
+
+# Registros y figuras que guardan el monitor y la página de demostración
+capturas_tesis/
+
+# Hojas para imprimir (se regeneran con hoja_impresion*.py)
+datos/pruebas_impresas/*.pdf
+hoja_pruebas.pdf
+
+# Archivos que genera quitar_reescalado.py junto al modelo
+modelos/plagas/*.h
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

@@ -1,0 +1,81 @@
+semilla,particion,variante,modo,n,aciertos,aciertos_seguros,sin_clasificar,errores_seguros,conf_media_aciertos
+7,val,base,una vista,45,43,39,5,1,0.9205123546511628
+7,val,base,promedio de 4 giros,45,45,42,3,0,0.8701388888888889
+7,val,orientacion,una vista,45,42,41,3,1,0.9450334821428571
+7,val,orientacion,promedio de 4 giros,45,45,43,2,0,0.9315972222222222
+7,test,base,una vista,45,44,41,3,1,0.9142400568181818
+7,test,base,promedio de 4 giros,45,43,36,9,0,0.8673464752906976
+7,test,orientacion,una vista,45,43,40,5,0,0.9143350290697675
+7,test,orientacion,promedio de 4 giros,45,42,42,3,0,0.9313151041666666
+11,val,base,una vista,45,41,40,4,1,0.9558879573170732
+11,val,base,promedio de 4 giros,45,44,38,6,1,0.8807040127840909
+11,val,orientacion,una vista,45,42,38,5,2,0.8883928571428571
+11,val,orientacion,promedio de 4 giros,45,43,36,7,2,0.8581259084302325
+11,test,base,una vista,45,43,40,3,2,0.9543059593023255
+11,test,base,promedio de 4 giros,45,44,41,3,1,0.9128196022727273
+11,test,orientacion,una vista,45,42,40,3,2,0.8998325892857143
+11,test,orientacion,promedio de 4 giros,45,42,37,7,1,0.8735119047619048
+42,val,base,una vista,45,43,40,4,1,0.9046148255813954
+42,val,base,promedio de 4 giros,45,43,31,13,1,0.818859011627907
+42,val,orientacion,una vista,45,43,39,5,1,0.9175145348837209
+42,val,orientacion,promedio de 4 giros,45,45,40,5,0,0.9052300347222222
+42,test,base,una vista,45,42,41,3,1,0.94140625
+42,test,base,promedio de 4 giros,45,44,33,12,0,0.8213556463068182
+42,test,orientacion,una vista,45,43,42,2,1,0.9454033430232558
+42,test,orientacion,promedio de 4 giros,45,44,42,3,0,0.9329279119318182
+77,val,base,una vista,45,39,37,4,4,0.918770032051282
+77,val,base,promedio de 4 giros,45,38,36,5,4,0.9030376233552632
+77,val,orientacion,una vista,45,39,36,5,4,0.9497195512820513
+77,val,orientacion,promedio de 4 giros,45,41,40,3,2,0.9449552210365854
+77,test,base,una vista,45,43,38,5,2,0.9056140988372093
+77,test,base,promedio de 4 giros,45,42,39,5,1,0.8878813244047619
+77,test,orientacion,una vista,45,44,39,6,0,0.9144176136363636
+77,test,orientacion,promedio de 4 giros,45,44,40,5,0,0.9071821732954546
+88,val,base,una vista,45,43,40,4,1,0.9236010174418605
+88,val,base,promedio de 4 giros,45,45,34,11,0,0.8432074652777778
+88,val,orientacion,una vista,45,43,37,7,1,0.8804505813953488
+88,val,orientacion,promedio de 4 giros,45,44,38,6,1,0.8706498579545454
+88,test,base,una vista,45,40,39,3,3,0.95888671875
+88,test,base,promedio de 4 giros,45,43,31,14,0,0.8353015988372093
+88,test,orientacion,una vista,45,40,36,7,2,0.915234375
+88,test,orientacion,promedio de 4 giros,45,41,37,6,2,0.8899580792682927
+123,val,base,una vista,45,44,43,1,1,0.9634232954545454
+123,val,base,promedio de 4 giros,45,44,42,2,1,0.9121315696022727
+123,val,orientacion,una vista,45,45,41,4,0,0.89765625
+123,val,orientacion,promedio de 4 giros,45,45,38,7,0,0.8586805555555556
+123,test,base,una vista,45,42,41,2,2,0.9581473214285714
+123,test,base,promedio de 4 giros,45,43,38,7,0,0.8996638808139535
+123,test,orientacion,una vista,45,42,37,6,2,0.8776041666666666
+123,test,orientacion,promedio de 4 giros,45,40,37,8,0,0.8659423828125
+360,val,base,una vista,45,39,36,8,1,0.8963341346153846
+360,val,base,promedio de 4 giros,45,40,22,23,0,0.7820556640625
+360,val,orientacion,una vista,45,40,36,4,5,0.919140625
+360,val,orientacion,promedio de 4 giros,45,39,36,7,2,0.9121844951923077
+360,test,base,una vista,45,39,32,12,1,0.8574719551282052
+360,test,base,promedio de 4 giros,45,42,26,19,0,0.7583472842261905
+360,test,orientacion,una vista,45,39,36,5,4,0.9239783653846154
+360,test,orientacion,promedio de 4 giros,45,41,38,5,2,0.8975800304878049
+505,val,base,una vista,45,41,37,5,3,0.8909108231707317
+505,val,base,promedio de 4 giros,45,42,29,15,1,0.8211728050595238
+505,val,orientacion,una vista,45,41,37,6,2,0.8851943597560976
+505,val,orientacion,promedio de 4 giros,45,42,40,5,0,0.8834635416666666
+505,test,base,una vista,45,43,41,3,1,0.9333212209302325
+505,test,base,promedio de 4 giros,45,43,39,6,0,0.8707530886627907
+505,test,orientacion,una vista,45,43,42,2,1,0.9343204941860465
+505,test,orientacion,promedio de 4 giros,45,44,41,3,1,0.9101340553977273
+1337,val,base,una vista,45,43,39,6,0,0.8811773255813954
+1337,val,base,promedio de 4 giros,45,44,38,7,0,0.8448597301136364
+1337,val,orientacion,una vista,45,42,38,6,1,0.9243861607142857
+1337,val,orientacion,promedio de 4 giros,45,44,41,3,1,0.9063831676136364
+1337,test,base,una vista,45,40,37,5,3,0.873046875
+1337,test,base,promedio de 4 giros,45,39,32,13,0,0.8364132612179487
+1337,test,orientacion,una vista,45,42,39,4,2,0.9046688988095238
+1337,test,orientacion,promedio de 4 giros,45,44,40,5,0,0.8949085582386364
+2024,val,base,una vista,45,42,41,3,1,0.9556361607142857
+2024,val,base,promedio de 4 giros,45,43,39,5,1,0.9102925145348837
+2024,val,orientacion,una vista,45,41,40,3,2,0.9446455792682927
+2024,val,orientacion,promedio de 4 giros,45,43,39,4,2,0.9117232921511628
+2024,test,base,una vista,45,41,41,0,4,0.975514481707317
+2024,test,base,promedio de 4 giros,45,42,38,6,1,0.90673828125
+2024,test,orientacion,una vista,45,41,40,1,4,0.9408346036585366
+2024,test,orientacion,promedio de 4 giros,45,41,39,3,3,0.919945693597561

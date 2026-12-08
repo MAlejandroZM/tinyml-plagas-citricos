@@ -1,0 +1,9 @@
+* text=auto
+*.bat text eol=crlf
+*.tflite binary
+*.npy binary
+*.npz binary
+
+# Archivos generados: no cuentan en las estadísticas de lenguajes de GitHub
+firmware/clasificador_plagas_xiao/modelo.h linguist-generated
+firmware/clasificador_plagas_xiao/pagina.h linguist-generated

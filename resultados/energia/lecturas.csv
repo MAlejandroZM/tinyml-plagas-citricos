@@ -1,0 +1,5 @@
+﻿medicion,configuracion,inicio,fin,segundos,mWh,W,W_error_max,mA_a_5.09V,registro_s,resultados,inferencias,sin_hoja,ms_por_inferencia,s_por_resultado,J_por_resultado,W_sobre_reposo,J_por_resultado_sobre_reposo,h_con_bateria_1000mAh_ideal
+R,"Reposo, sin hoja, Wi-Fi apagado",12:27:15,12:32:14,300,34,0.408,0.012,80.1572,330,0,0,582,,,,0.0,,9.0686
+C,"Una vista, Wi-Fi apagado",12:43:12,12:48:10,299,38,0.4575,0.012,89.887,332,306,306,0,513.1699,1.085,0.4964,0.0495,0.0537,8.087
+B,"Cuatro giros, Wi-Fi apagado",12:36:53,12:41:52,301,42,0.5023,0.012,98.6887,308,114,456,0,528.7588,2.7018,1.3572,0.0943,0.2548,7.3657
+D,"Cuatro giros, Wi-Fi encendido",12:52:14,12:57:13,300,67,0.804,0.012,157.9568,308,114,456,0,528.5877,2.7018,2.1722,0.396,1.0699,4.602

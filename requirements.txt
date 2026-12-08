@@ -1,0 +1,10 @@
+# Versiones con las que se probó (Python 3.11, Windows). En Colab se usó TensorFlow 2.20.
+tensorflow==2.21.0
+numpy==1.26.4
+pandas==3.0.1
+scikit-learn==1.8.0
+scipy==1.17.0
+opencv-python==4.13.0.92
+pillow==12.1.0
+matplotlib==3.10.8
+pyserial==3.5
