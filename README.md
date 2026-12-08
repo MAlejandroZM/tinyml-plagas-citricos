@@ -8,7 +8,8 @@ ejecuta en una **Seeed Studio XIAO ESP32-S3 Sense** con su cámara OV3660.
 
 Proyecto de estadía de la carrera de Ingeniería en Tecnologías de la
 Información, Universidad Politécnica de Victoria (Cd. Victoria, Tamaulipas),
-septiembre a diciembre de 2026.
+septiembre a diciembre de 2026, con la asesoría del Dr. Said Polanco Martagón
+(asesor empresarial).
 
 > **English summary.** A TinyML system that classifies orange leaves (Texas
 > citrus mite, citrus leafminer, healthy) on a XIAO ESP32-S3 Sense board,
